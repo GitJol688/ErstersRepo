@@ -27,7 +27,7 @@ pygame.display.set_caption("Varroa Invaders")
 clock = pygame.time.Clock()
 
 # Schleife Hauptprogramm
-while spielaktiv == False:
+while spielaktiv:
     # Überprüfen, ob Nutzer eine Aktion durchgeführt hat
     for event in pygame.event.get():
         # Beenden bei [ESC] oder [X]
