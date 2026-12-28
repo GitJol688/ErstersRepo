@@ -16,6 +16,12 @@ WEISS = (255, 255, 255)
 
 spielaktiv = True
 
+# Fenster erstellen
+fenster = pygame.display.set_mode((W, H))
+pygame.display.set_caption("Varroa Invaders")
+
+clock = pygame.time.Clock()
+
 # Spielerbild laden
 spieler = pygame.image.load("bilder/biene-sprite-sheet.png")
 
@@ -29,17 +35,36 @@ bereich = [
     (505, 0, 100, 100)
 ]
 
+
+raketen_bilder=[]
+for i in range(1, 7):
+    # print (f"bilder/rakete_{i}.png")
+    bild = rakete = pygame.image.load(f"bilder/rakete_{i}.png").convert_alpha()
+    # Schwarzen Hintergrund transparent machen
+    bild.set_colorkey(SCHWARZ)
+    raketen_bilder.append(bild)
+
+
+bereich_rakete =[(i * 256, 0, 256, 197) for i in range(6)]
+
 animbereich = 0
+animbereich_rakete = 0
+animationzaehler = 0
 
-# Fenster erstellen
-fenster = pygame.display.set_mode((W, H))
-pygame.display.set_caption("Varroa Invaders")
 
-clock = pygame.time.Clock()
+
+
+
 
 # Startposition der Biene
 biene_x = 100
 biene_y = 300
+
+# Startposition der Rakete
+rakete_x = 500
+rakete_y = 300
+
+
 
 # Bewegungsgeschwindigkeit
 geschwindigkeit = 5
@@ -93,9 +118,11 @@ while spielaktiv:
 
     # Spieler zeichnen
     fenster.blit(spieler, (biene_x, biene_y), bereich[animbereich])
-
+    # Rakete zeichnen
+    fenster.blit(rakete, (rakete_x, rakete_y), bereich_rakete[animbereich])
     # Fenster aktualisieren
     pygame.display.flip()
+    # print("Rakete:",rakete.get_size())
 
     # Bildrate begrenzen
     clock.tick(FPS)
