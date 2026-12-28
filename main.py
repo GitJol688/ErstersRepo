@@ -49,13 +49,12 @@ bereich_biene = [
 raketen_bilder = []
 
 for i in range(1, 7):
-
     bild = pygame.image.load(
         BILDER / f"rakete_{i}.png"
     ).convert_alpha()
 
     # Weißen Hintergrund transparent machen
-    bild.set_colorkey((255, 255, 255))
+    # bild.set_colorkey((255, 255, 255))
 
     raketen_bilder.append(bild)
 
@@ -67,13 +66,13 @@ for i in range(1, 7):
 RAKETEN_BREITE = 256
 RAKETEN_HOEHE = 197
 
-raketen_bilder = [
-    pygame.transform.smoothscale(
-        bild,
-        (RAKETEN_BREITE, RAKETEN_HOEHE)
-    )
-    for bild in raketen_bilder
-]
+# raketen_bilder = [
+ #    pygame.transform.smoothscale(
+    #     bild,
+     #   (RAKETEN_BREITE, RAKETEN_HOEHE)
+   # )
+    #for bild in raketen_bilder
+# ]
 
 # ------------------------------------------------------------
 # Fester Raketenrumpf und animierter Flammenbereich
@@ -184,9 +183,11 @@ while spielaktiv:
 
     if tasten[pygame.K_UP]:
         biene_y -= geschwindigkeit
+        rakete_y -= geschwindigkeit
 
     if tasten[pygame.K_DOWN]:
         biene_y += geschwindigkeit
+        rakete_y += geschwindigkeit
 
     if tasten[pygame.K_LEFT]:
         biene_x -= geschwindigkeit
