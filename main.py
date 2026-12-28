@@ -1,3 +1,6 @@
+# Bienen-Animation
+
+
 # Importieren und Initialisieren der Pygame-Bibliothek
 import pygame
 from pygame.locals import *
@@ -42,7 +45,7 @@ biene_y = 300
 geschwindigkeit = 5
 
 
-# Hauptprogrammschleife
+# Hauptprogrammschleife ------------------------------------------------------------------------------------------------
 while spielaktiv:
 
     # Ereignisse überprüfen
